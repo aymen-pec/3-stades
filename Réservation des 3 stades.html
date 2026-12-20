@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Réservation des 3 stades</title>
+<meta name="claude:search" content="Site de réservation pour un complexe de trois stades de football. On choisit une date, un stade et un créneau de 1h30, puis on laisse son nom et son numéro de téléphone. Paiement en espèces sur place. Interface en français, style noir et jaune avec un en-tête de pelouse rayée, comme les sites de foot en salle.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Barlow:wght@500;600&display=swap">
+<style>
+:root{--y:#FFE600;--k:#0B0B0B;--bg:#FFFFFF;--ink:#0B0B0B;--mute:#5E5E5E;--card:#FFFFFF;--taken:#EDEDED;--rule:#D9D9D9;--err:#B00020;--ok:#0B0B0B;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0B0B;--ink:#F5F5F5;--mute:#A6A6A6;--card:#161616;--taken:#262626;--rule:#333333;--err:#FF8A80;--ok:#F5F5F5}}
+:root[data-theme="dark"]{--bg:#0B0B0B;--ink:#F5F5F5;--mute:#A6A6A6;--card:#161616;--taken:#262626;--rule:#333333;--err:#FF8A80;--ok:#F5F5F5}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.5 Barlow,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #0B0B0B;outline-offset:2px;box-shadow:0 0 0 6px var(--y)}
+.hero{color:#fff;padding:calc(1rem + env(safe-area-inset-top,0px)) 1rem 0;background:
+radial-gradient(circle at 84% 108%,transparent 0 11rem,rgba(255,255,255,.35) 11rem 11.2rem,transparent 11.2rem),
+linear-gradient(180deg,rgba(11,11,11,.5),rgba(11,11,11,.92)),
+repeating-linear-gradient(115deg,#1f3f17 0 4.5rem,#32601f 4.5rem 9rem)}
+.in{max-width:60rem;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.brand{font:italic 800 1.7rem/1 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase}
+.pill{background:var(--y);color:var(--k);font:700 .9rem "Barlow Condensed",sans-serif;text-transform:uppercase;padding:.35rem .85rem;border-radius:2rem}
+h1{margin:3rem 0 0;font:italic 800 clamp(3.4rem,15vw,7.5rem)/.88 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase}
+h1 span{display:block;color:var(--y)}
+.lead{margin:1rem 0 0;max-width:30rem;color:#E3E3E3}
+.bar{position:relative;z-index:2;margin:3rem auto -2.5rem;background:#121212;color:#fff;border-radius:1.4rem;padding:.75rem;display:flex;flex-wrap:wrap;gap:.5rem;box-shadow:0 .75rem 2rem rgba(0,0,0,.4)}
+.bt{flex:1 1 100%;padding:.4rem .6rem;font:italic 800 1.6rem/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.f{flex:1 1 8rem;display:grid;align-content:center;padding:.4rem .8rem;border-left:1px solid #2E2E2E}
+.f.wide{flex:2 1 14rem}
+.f small{color:#9A9A9A;font-size:.78rem;font-weight:600}
+.f span,.f select{width:100%;padding:0;border:0;background:transparent;color:#fff;font:600 1.05rem Barlow,system-ui,sans-serif;color-scheme:dark}
+.f select option{color:#000;background:#fff}
+.go{background:var(--y);color:var(--k);border:0;border-radius:2rem;padding:.8rem 1.6rem;font:italic 800 1.3rem/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.bar .go{flex:1 1 100%}
+@media(min-width:48rem){.bar{flex-wrap:nowrap;align-items:stretch;border-radius:3rem;padding:.6rem .6rem .6rem 1.4rem}.bt{flex:0 0 auto;align-self:center}.bar .go{flex:0 0 auto}.f{flex:1}.f.wide{flex:2}}
+main{max-width:60rem;margin:0 auto;padding:4.5rem 1rem 3rem}
+.card{background:var(--card);border-left:4px solid var(--y);border-radius:.9rem;padding:1.25rem;box-shadow:0 .5rem 2rem rgba(0,0,0,.12)}
+form.card{margin-top:1.25rem}
+h2{display:flex;align-items:center;gap:.6rem;margin:0 0 .25rem;font:700 clamp(1.7rem,6vw,2.3rem)/1 "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase}
+h2 i{background:var(--y);color:var(--k);padding:.05em .3em;border-radius:.2em;font-style:italic}
+.sub{margin:.25rem 0 1rem;color:var(--mute)}
+.wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:.6rem}
+#grid{display:grid;grid-template-columns:5.5rem repeat(5,minmax(4.6rem,1fr));min-width:31rem}
+#grid>*{margin:0;padding:.6rem .4rem;text-align:center;border:0 solid var(--rule);border-width:0 1px 1px 0}
+.h{font:700 1.4rem/1.1 "Barlow Condensed",sans-serif}
+.h small{display:block;font:500 .75rem Barlow,sans-serif;color:var(--mute)}
+#grid .r{display:flex;align-items:center;background:var(--k);color:#fff;font:italic 800 1.3rem "Barlow Condensed",sans-serif;text-transform:uppercase}
+#grid .c{background:transparent;min-height:3rem;font-weight:600}
+#grid .c:disabled{background:var(--taken);color:var(--mute);cursor:not-allowed;font-weight:500}
+#grid .c[aria-pressed=true]{background:var(--y);color:var(--k);font-weight:700}
+#sum{margin:.25rem 0 0;font:700 1.3rem/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase}
+label{display:block;margin:.9rem 0 .25rem;font-weight:600}
+input{width:100%;padding:.7rem .8rem;border:1px solid var(--rule);border-radius:.5rem;background:var(--bg);color:var(--ink);font:inherit}
+.note{margin:.9rem 0 0;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.no{background:transparent;border:1px solid var(--rule);border-radius:2rem;padding:.7rem 1.2rem}
+#msg{min-height:1.5rem;margin:1rem 0 0;font-weight:600}
+#msg.ok{color:var(--ok)}#msg.err{color:var(--err)}
+#mine{margin-top:1.5rem}
+ul{list-style:none;margin:0;padding:0}
+#list li{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;padding:.7rem 0;border-bottom:1px solid var(--rule)}
+#list .no{padding:.4rem .9rem}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem 2rem;margin:2rem 0 0;font:700 1.15rem "Barlow Condensed",sans-serif;text-transform:uppercase}
+.trust li{display:flex;align-items:center;gap:.5rem}
+.trust i{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--y);color:var(--k);font-style:normal}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+<div class="top"><span class="brand">Les 3 stades</span><span class="pill">Paiement sur place</span></div>
+<h1>Réservez un <span>terrain</span></h1>
+<p class="lead">Trois stades, des créneaux de 1h30. Choisissez la date, touchez un créneau libre et laissez votre nom et votre numéro.</p>
+<div class="bar" role="group" aria-label="Réservation en ligne">
+<b class="bt">Réserver en ligne</b>
+<div class="f"><small>Activité</small><span>Football</span></div>
+<div class="f"><small>Durée</small><span>1h30</span></div>
+<label class="f wide"><small>Date</small><select id="d"></select></label>
+<button class="go" id="see" type="button">Voir les créneaux</button>
+</div>
+</div></header>
+
+<main>
+<section class="card" id="slots">
+<h2><i>01</i>Choisissez votre créneau</h2>
+<p class="sub">Touchez un créneau libre pour le stade et l’heure de votre choix.</p>
+<div class="wrap"><div id="grid" role="group" aria-label="Créneaux disponibles"></div></div>
+</section>
+
+<form class="card" id="f" hidden novalidate>
+<h2><i>02</i>Vos coordonnées</h2>
+<p id="sum"></p>
+<label for="n">Nom et prénom</label>
+<input id="n" autocomplete="name" maxlength="40">
+<label for="t">Numéro de téléphone</label>
+<input id="t" type="tel" inputmode="numeric" autocomplete="tel" maxlength="18" placeholder="8 chiffres">
+<p class="note">Vous payez en espèces à votre arrivée.</p>
+<div class="row"><button class="go" type="submit">Confirmer la réservation</button><button class="no" id="cancel" type="button">Changer de créneau</button></div>
+</form>
+
+<p id="msg" role="status" aria-live="polite"></p>
+
+<section class="card" id="mine" hidden><h2>Mes réservations</h2><ul id="list"></ul></section>
+
+<ul class="trust">
+<li><i>✓</i>Créneaux de 1h30</li>
+<li><i>✓</i>Paiement en espèces sur place</li>
+<li><i>✓</i>Sans compte, juste votre nom et téléphone</li>
+</ul>
+</main>
+<script>
+const SL=["16:00","17:30","19:00","20:30","22:00"],ST=[1,2,3],$=id=>document.getElementById(id);
+const two=n=>String(n).padStart(2,"0");
+const key=d=>d.getFullYear()+"-"+two(d.getMonth()+1)+"-"+two(d.getDate());
+const end=t=>{let[h,m]=t.split(":").map(Number);m+=90;h+=Math.floor(m/60);return two(h%24)+":"+two(m%60)};
+const asDate=k=>new Date(k+"T12:00:00");
+const long=new Intl.DateTimeFormat("fr",{weekday:"long",day:"numeric",month:"long"});
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function load(){try{const v=JSON.parse(localStorage.getItem("bk1"));return Array.isArray(v)?v:[]}catch(e){return[]}}
+function save(){try{localStorage.setItem("bk1",JSON.stringify(db));return true}catch(e){return false}}
+let day=key(new Date()),pick=null,db=load();
+const taken=(d,s,t)=>db.some(b=>b.d===d&&b.s===s&&b.t===t);
+const past=(d,t)=>new Date(d+"T"+t+":00")<new Date();
+function msg(x,bad){const m=$("msg");m.textContent=x;m.className=bad?"err":"ok"}
+
+function dates(){const s=$("d");s.replaceChildren();
+for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);
+const o=el("option",null,(i?"":"Aujourd’hui, ")+long.format(d));o.value=key(d);s.append(o)}
+s.value=day}
+$("d").onchange=e=>{day=e.target.value;pick=null;$("f").hidden=true;grid()};
+$("see").onclick=()=>$("slots").scrollIntoView();
+
+function grid(){const g=$("grid");g.replaceChildren(el("div"));
+SL.forEach(t=>{const h=el("div","h",t);h.append(el("small",null,"fin "+end(t)));g.append(h)});
+ST.forEach(s=>{g.append(el("div","r","Stade "+s));
+SL.forEach(t=>{const full=taken(day,s,t),old=past(day,t),on=!!(pick&&pick.s===s&&pick.t===t);
+const b=el("button","c",full?"Complet":old?"Passé":on?"Choisi":"Libre");b.type="button";b.disabled=full||old;
+b.setAttribute("aria-pressed",on);b.setAttribute("aria-label","Stade "+s+", "+t+", "+(full?"complet":old?"passé":"libre"));
+b.onclick=()=>{pick={s,t};msg("");$("f").hidden=false;
+$("sum").textContent="Stade "+s+", "+long.format(asDate(day))+", de "+t+" à "+end(t);grid();$("n").focus()};
+g.append(b)})})}
+
+function mine(){const l=$("list");l.replaceChildren();const today=key(new Date());
+const my=db.filter(b=>b.d>=today).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t));
+$("mine").hidden=!my.length;
+my.forEach(b=>{const li=el("li");
+li.append(el("span",null,"Stade "+b.s+", "+long.format(asDate(b.d))+", "+b.t+" à "+end(b.t)+", "+b.n));
+const x=el("button","no","Annuler");x.type="button";
+x.onclick=()=>{if(x.dataset.sure){db=db.filter(z=>z!==b);save();mine();grid();msg("Réservation annulée.")}
+else{x.dataset.sure="1";x.textContent="Confirmer l’annulation"}};
+li.append(x);l.append(li)})}
+
+$("f").onsubmit=e=>{e.preventDefault();if(!pick)return;
+const n=$("n").value.trim().replace(/\s+/g," ");let t=$("t").value.replace(/[\s.-]/g,"");
+if(t.length>8)t=t.replace(/^(\+|00)?216/,"");
+if(n.length<2)return msg("Entrez votre nom et prénom.",1);
+if(!/^[2-579]\d{7}$/.test(t))return msg("Entrez un numéro tunisien de 8 chiffres.",1);
+if(taken(day,pick.s,pick.t)||past(day,pick.t)){pick=null;$("f").hidden=true;grid();return msg("Ce créneau vient d’être pris. Choisissez-en un autre.",1)}
+db.push({d:day,s:pick.s,t:pick.t,n,p:t});
+if(!save()){db.pop();return msg("La réservation n’a pas pu être enregistrée. Réessayez.",1)}
+const s=pick.s,h=pick.t;
+pick=null;$("f").hidden=true;$("f").reset();grid();mine();
+msg("C’est réservé : stade "+s+", "+long.format(asDate(day))+", de "+h+" à "+end(h)+", au nom de "+n+". Paiement en espèces à votre arrivée.")};
+$("cancel").onclick=()=>{pick=null;$("f").hidden=true;grid()};
+dates();grid();mine();
+</script>
+</body>
+</html>
